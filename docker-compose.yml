@@ -1,0 +1,60 @@
+name: jobsearch
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg16   # pinned: a moving tag could change pgvector under us
+    environment:
+      POSTGRES_USER: jobsearch
+      POSTGRES_PASSWORD: jobsearch   # dev only
+      POSTGRES_DB: jobsearch
+    command:
+      - postgres
+      # HNSW builds are much faster when the graph fits in maintenance_work_mem.
+      - -c
+      - maintenance_work_mem=512MB
+      - -c
+      - max_parallel_maintenance_workers=2
+      - -c
+      - shared_buffers=256MB
+    # Parallel index builds use shared memory; Docker's 64 MB /dev/shm default is too small.
+    shm_size: 1gb
+    ports:
+      - "5433:5432"   # 5433 on the host so it can't clash with a local Postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobsearch -d jobsearch"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # One-shot: brings the schema to head, then exits. Kept out of the API's startup so several
+  # API replicas never race to run the same migration.
+  migrate:
+    build: .
+    image: jobsearch-api:local
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      JOBSEARCH_DATABASE_URL: postgresql+psycopg://jobsearch:jobsearch@db:5432/jobsearch
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: jobsearch-api:local
+    environment:
+      JOBSEARCH_DATABASE_URL: postgresql+psycopg://jobsearch:jobsearch@db:5432/jobsearch
+    ports:
+      - "${API_PORT:-8000}:8000"   # API_PORT=8001 docker compose up -d if 8000 is taken
+    volumes:
+      - ./data:/app/data:ro   # for `docker compose run --rm api python scripts/ingest.py ...`
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  pgdata:

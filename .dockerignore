@@ -1,0 +1,13 @@
+.venv/
+.env
+.git/
+**/__pycache__/
+*.egg-info/
+build/
+.pytest_cache/
+.ruff_cache/
+data/
+benchmarks/
+tests/
+docker/
+*.md

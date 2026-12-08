@@ -1,0 +1,16 @@
+{
+  "v1": {
+    "rows": 1535,
+    "jobs": 1500,
+    "rejected": 5,
+    "duplicates_merged": 30
+  },
+  "v2": {
+    "new": 75,
+    "changed": 120,
+    "reembedded": 45,
+    "reactivated": 0,
+    "expired": 60,
+    "unchanged": 1320
+  }
+}

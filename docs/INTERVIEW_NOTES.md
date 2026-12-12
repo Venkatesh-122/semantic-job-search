@@ -209,3 +209,24 @@ A:
 - Add read replicas for search.
 - Build HNSW `CONCURRENTLY`.
 - Past that, evaluate a dedicated engine (OpenSearch/Vespa) for BM25 and sharding.
+
+---
+
+## Step 11 · Search page and hosting (Cloud Run, Neon)
+
+**Why this design**
+- The page is plain HTML, CSS and JavaScript served by the API container. One thing to deploy, no build step, and no CORS because the page and the API share an origin.
+- Cloud Run and Neon both shut down when idle, so a demo costs nothing at rest. They sit in the same area because a search makes several sequential database round trips.
+- The database password lives in Secret Manager, readable only by the service account the app runs as. It is never in the image or the repository.
+
+**Q: Why not React?**
+A: The page is one form and one list. A framework would add a build, a second deployment or a bundling step, and dependencies to maintain. I'd switch when the page needs shared state across several views.
+
+**Q: Job descriptions come from outside feeds. How do you stop script injection?**
+A: Two layers. The page writes feed text only with `textContent`, never as HTML, and a test enforces that. The Content-Security-Policy header allows scripts only from our own origin, so injected markup would not run either.
+
+**Q: What surprised you when deploying?**
+A: I limited the container to Cloud Run's size (1 CPU) before deploying, and search went from 32 ms to about 600 ms. PyTorch had started 8 threads for one CPU. Setting `OMP_NUM_THREADS=1` brought it to 51 ms. I set it in the deploy command and not in the image, because ingestion uses the same image and wants every core.
+
+**Q (bonus): Why does the app refuse Neon's pooled connection string?**
+A: The app sends `plan_cache_mode` as a startup parameter, and Neon's PgBouncer pooler rejects parameters it doesn't know. The app already keeps its own pool of 10 connections, so it connects directly.

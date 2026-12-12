@@ -7,7 +7,7 @@ e.g. JOBSEARCH_RERANK__SKILLS=0.3.
 
 from functools import lru_cache
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -62,6 +62,14 @@ class Settings(BaseSettings):
     rerank_top_n: int = Field(50, ge=1)
     rerank: RerankWeights = Field(default_factory=RerankWeights)
     recency_half_life_days: float = Field(14.0, gt=0)
+
+    @field_validator("database_url", "test_database_url")
+    @classmethod
+    def _use_psycopg3(cls, url: str) -> str:
+        """Hosted Postgres (Neon, Supabase, ...) hands out postgresql:// URLs, which SQLAlchemy
+        would open with psycopg2. Accept them as they are, stray newline included."""
+        scheme, sep, rest = url.strip().partition("://")
+        return f"postgresql+psycopg{sep}{rest}" if scheme in ("postgres", "postgresql") else url.strip()
 
     @model_validator(mode="after")
     def _check_consistency(self) -> "Settings":

@@ -5,9 +5,12 @@ synchronous here, so FastAPI runs them in its thread pool instead of blocking th
 """
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
@@ -20,6 +23,20 @@ from jobsearch.embedding.base import Embedder
 from jobsearch.search.filters import SearchFilters
 from jobsearch.search.rerank import UserProfile
 from jobsearch.search.service import SearchRequest, SearchResult, SearchService
+
+STATIC_DIR = Path(__file__).parent / "static"
+# no-cache = keep a copy but revalidate it (ETag), so a deploy never pairs new HTML with old JS.
+# The CSP allows only our own files, so markup smuggled in through a job feed can't run scripts.
+PAGE_HEADERS = {"Cache-Control": "no-cache", "Content-Security-Policy": "default-src 'self'"}
+
+
+class PageFiles(StaticFiles):
+    """The search page's CSS and JS, sent with PAGE_HEADERS."""
+
+    def file_response(self, *args, **kwargs) -> Response:
+        response = super().file_response(*args, **kwargs)
+        response.headers.update(PAGE_HEADERS)
+        return response
 
 
 def _split(values: list[str] | None) -> list[str]:
@@ -73,6 +90,11 @@ def create_app(
             app.state.engine.dispose()
 
     app = FastAPI(title="Semantic Job Search", version=__version__, lifespan=lifespan)
+    app.mount("/static", PageFiles(directory=STATIC_DIR), name="static")
+
+    @app.get("/", include_in_schema=False)
+    def search_page() -> FileResponse:
+        return FileResponse(STATIC_DIR / "index.html", headers=PAGE_HEADERS)
 
     @app.get("/health", response_model=HealthResponse)
     def health(request: Request, response: Response) -> HealthResponse:

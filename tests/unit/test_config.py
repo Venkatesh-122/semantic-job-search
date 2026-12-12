@@ -32,3 +32,16 @@ def test_env_vars_override_flat_and_nested_settings(clean_env):
 def test_inconsistent_settings_are_rejected(clean_env, overrides):
     with pytest.raises(ValidationError):
         Settings(_env_file=None, **overrides)
+
+
+@pytest.mark.parametrize(
+    "given",
+    [
+        "postgresql://u:p@host/db?sslmode=require",  # as copied from Neon
+        "postgres://u:p@host/db?sslmode=require",
+        "postgresql+psycopg://u:p@host/db?sslmode=require\r\n",  # a secret saved with a newline
+    ],
+)
+def test_hosted_postgres_urls_work_as_copied(clean_env, given):
+    clean_env.setenv("JOBSEARCH_DATABASE_URL", given)
+    assert Settings(_env_file=None).database_url == "postgresql+psycopg://u:p@host/db?sslmode=require"

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semantic Job Search</title>
+  <meta name="description" content="Search jobs by words and by meaning, and see why each one ranks where it does.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Semantic Job Search</a>
+    <nav aria-label="Project links">
+      <a href="/docs">API docs</a>
+      <a href="https://github.com/Venkatesh-122/semantic-job-search">Source code</a>
+    </nav>
+  </header>
+
+  <form id="search" class="page" role="search">
+    <div class="ask">
+      <label class="ask-label" for="q">What kind of job are you looking for?</label>
+      <div class="ask-row">
+        <input id="q" name="q" type="search" maxlength="500" required autocomplete="off">
+        <button type="submit">Search jobs</button>
+      </div>
+      <fieldset class="modes">
+        <legend>Match by</legend>
+        <label><input type="radio" name="mode" value="hybrid" checked><span>Words and meaning</span></label>
+        <label><input type="radio" name="mode" value="keyword"><span>Words only</span></label>
+        <label><input type="radio" name="mode" value="vector"><span>Meaning only</span></label>
+      </fieldset>
+    </div>
+
+    <details class="rail" id="rail" open>
+      <summary>Filters and profile</summary>
+
+      <fieldset>
+        <legend>Filters</legend>
+        <p class="hint">Jobs that don't match are left out.</p>
+        <label for="location">Location</label>
+        <input id="location" name="location" list="cities" autocomplete="off">
+        <label for="work_mode">Work mode</label>
+        <select id="work_mode" name="work_mode">
+          <option value="">Any</option>
+          <option value="onsite">On-site</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="remote">Remote</option>
+        </select>
+        <label for="salary_min">Minimum salary per year</label>
+        <div class="pair">
+          <input id="salary_min" name="salary_min" type="number" min="0" step="1" inputmode="numeric">
+          <select name="currency" aria-label="Currency">
+            <option>INR</option>
+            <option>USD</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>About you</legend>
+        <p class="hint">Changes the order of the results.</p>
+        <label for="skills">Your skills, separated by commas</label>
+        <input id="skills" name="skills" autocomplete="off">
+        <label for="preferred_locations">Cities you prefer, separated by commas</label>
+        <input id="preferred_locations" name="preferred_locations" autocomplete="off">
+        <label for="years_experience">Years of experience</label>
+        <input id="years_experience" name="years_experience" type="number" min="0" max="60" step="1" inputmode="numeric">
+        <label class="check"><input type="checkbox" id="fit_only" name="fit_only" value="1"><span>Leave out jobs outside my experience</span></label>
+        <label class="check"><input type="checkbox" id="personalize" name="personalize" value="true" checked><span>Rank using my profile and how new the job is</span></label>
+      </fieldset>
+
+      <div class="rail-actions">
+        <button type="submit" class="quiet">Apply</button>
+        <button type="button" class="quiet" id="clear">Clear all</button>
+      </div>
+    </details>
+
+    <section class="results" aria-label="Search results">
+      <p id="status" class="status" role="status"></p>
+      <div id="intro" class="intro">
+        <p>Describe the job in your own words. The search looks for postings that use the same words and postings that mean the same thing, then shows why each one ranks where it does.</p>
+        <p>Try one:</p>
+        <ul>
+          <li><button type="button" data-example="q=someone to own our data pipelines">someone to own our data pipelines</button></li>
+          <li><button type="button" data-example="q=data engineer airflow spark&amp;location=Pune&amp;skills=python, sql, airflow&amp;preferred_locations=Pune&amp;years_experience=4">data engineer in Pune, 4 years, knows Python, SQL and Airflow</button></li>
+          <li><button type="button" data-example="q=build user interfaces with react&amp;work_mode=remote&amp;skills=react, typescript">remote React work</button></li>
+        </ul>
+      </div>
+      <ol id="list" class="list"></ol>
+      <button type="button" id="more" class="quiet more" hidden>Show more jobs</button>
+    </section>
+  </form>
+
+  <footer class="foot">
+    <p>This is a demo. Every job, company and salary here is made up.</p>
+    <p id="index-facts"></p>
+  </footer>
+
+  <datalist id="cities">
+    <option value="Bangalore"></option>
+    <option value="Chennai"></option>
+    <option value="Delhi"></option>
+    <option value="Gurgaon"></option>
+    <option value="Hyderabad"></option>
+    <option value="Kolkata"></option>
+    <option value="Mumbai"></option>
+    <option value="Noida"></option>
+    <option value="Pune"></option>
+    <option value="Remote"></option>
+    <option value="Austin"></option>
+    <option value="New York"></option>
+    <option value="San Francisco"></option>
+    <option value="Seattle"></option>
+  </datalist>
+
+  <template id="job-template">
+    <li class="job">
+      <span class="rank"></span>
+      <div class="job-body">
+        <h2></h2>
+        <p class="facts"></p>
+        <ul class="skills" aria-label="Skills"></ul>
+        <details class="why">
+          <summary>Why it ranks here <span class="why-found"></span></summary>
+          <dl class="signals"></dl>
+        </details>
+        <details class="passage" hidden>
+          <summary>Best matching part of the posting</summary>
+          <p></p>
+        </details>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

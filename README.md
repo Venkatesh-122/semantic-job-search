@@ -9,6 +9,9 @@ only new or changed jobs are embedded, and jobs missing from a feed snapshot exp
 **Stack:** Python 3.11 · FastAPI · SQLAlchemy 2 · PostgreSQL 16 + pgvector 0.8.7 (HNSW) ·
 sentence-transformers `BAAI/bge-small-en-v1.5` (384 dims) · Alembic · pytest · Docker Compose.
 
+The service also serves a small search page at `/`. To put it online, follow [docs/DEPLOY.md](docs/DEPLOY.md)
+(Cloud Run and Neon).
+
 Design notes and likely interview questions for each build step: [docs/INTERVIEW_NOTES.md](docs/INTERVIEW_NOTES.md).
 
 ---
@@ -92,6 +95,7 @@ docker compose run --rm api python scripts/sync.py data/jobs_v2.csv
 curl.exe "http://localhost:8000/search?q=data+engineer+airflow&location=Pune"
 ```
 
+Open <http://localhost:8000> for the search page and <http://localhost:8000/docs> for the API reference.
 If port 8000 is taken, set `$env:API_PORT = "8001"` before `docker compose up`.
 The image has CPU-only torch and the model baked in (`HF_HUB_OFFLINE=1`), so it makes no
 network call at startup. Migrations run in a one-shot `migrate` service that `api` waits for,
@@ -103,7 +107,7 @@ so several API replicas never race to run the same DDL.
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-There are 134 tests (57 s on the machine below). Unit tests need nothing. Integration tests use the
+There are 143 tests (29 s on the machine below). Unit tests need nothing. Integration tests use the
 `jobsearch_test` database that Compose creates, and skip themselves with a hint if Postgres
 is down. One test loads the real bge model and is skipped if the model isn't cached.
 
@@ -141,6 +145,9 @@ Grades: 2 = highly relevant, 1 = relevant; unlisted jobs count as 0. Each line m
 ---
 
 ## API
+
+`GET /` is the search page: plain HTML, CSS and JavaScript in `src/jobsearch/api/static/`, with no
+build step. It calls the two endpoints below and keeps the search in the URL, so results can be shared.
 
 `GET /search`
 
@@ -554,9 +561,10 @@ Raw outputs: `benchmarks/results/` (`eval.json` has per-query numbers, `bench.js
 │   ├── embedding/            base (protocol), bge, fake
 │   ├── ingest/               loader, sync, cli
 │   ├── search/               filters, retrievers, hybrid (RRF), rerank, service
-│   └── api/                  main (FastAPI), schemas
+│   └── api/                  main (FastAPI), schemas, static/ (search page)
 ├── scripts/                  generate_jobs, ingest, sync, eval_retrieval, bench_latency
 ├── tests/unit, tests/integration
 ├── benchmarks/results/       measured outputs (git-ignored)
+├── docs/DEPLOY.md            hosting on Cloud Run and Neon
 └── docs/INTERVIEW_NOTES.md   design rationale + interview Q&A per step
 ```

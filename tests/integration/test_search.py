@@ -1,6 +1,6 @@
 """Keyword, vector and hybrid retrieval with filters and personalization, on real SQL."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -14,29 +14,29 @@ from jobsearch.search.service import SearchRequest, SearchService
 
 pytestmark = pytest.mark.integration
 
-NOW = datetime(2026, 12, 1, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 1, tzinfo=UTC)
 
 JOBS = [
-    dict(external_id="de-pune", title="Data Engineer", company="Acme", location="Pune", work_mode="hybrid",
-         description="Build Airflow and Spark pipelines for analytics.", skills=("airflow", "python", "spark", "sql"),
-         experience_min=2, experience_max=5, salary_min=1_500_000, salary_max=2_500_000, currency="INR", days_ago=2),
-    dict(external_id="de-blr", title="Senior Data Engineer", company="Bluefin", location="Bengaluru, India",
-         work_mode="onsite", description="Own Kafka streaming pipelines and the warehouse.",
-         skills=("kafka", "python", "sql"), experience_min=5, experience_max=9,
-         salary_min=3_000_000, salary_max=4_500_000, currency="INR", days_ago=30),
-    dict(external_id="fe-hyd", title="Frontend Engineer", company="Cobalt", location="Hyderabad", work_mode="remote",
-         description="Build React interfaces with TypeScript.", skills=("react", "typescript"),
-         experience_min=1, experience_max=3, salary_min=None, salary_max=None, currency=None, days_ago=1),
-    dict(external_id="ml-blr", title="Machine Learning Engineer", company="Driftwood", location="Bangalore",
-         work_mode="hybrid", description="Train PyTorch models and ship them with Docker.",
-         skills=("docker", "python", "pytorch"), experience_min=3, experience_max=6,
-         salary_min=2_500_000, salary_max=4_000_000, currency="INR", days_ago=10),
-    dict(external_id="ops-ggn", title="DevOps Engineer", company="Ember", location="Gurugram", work_mode="onsite",
-         description="Run Kubernetes clusters with Terraform.", skills=("kubernetes", "terraform"),
-         experience_min=4, experience_max=8, salary_min=120_000, salary_max=160_000, currency="USD", days_ago=5),
-    dict(external_id="de-old", title="Data Engineer", company="Fernway", location="Pune", work_mode="onsite",
-         description="Airflow pipelines for freight data.", skills=("airflow",), experience_min=1, experience_max=4,
-         salary_min=None, salary_max=None, currency=None, days_ago=40),
+    {"external_id": "de-pune", "title": "Data Engineer", "company": "Acme", "location": "Pune", "work_mode": "hybrid",
+         "description": "Build Airflow and Spark pipelines for analytics.", "skills": ("airflow", "python", "spark", "sql"),
+         "experience_min": 2, "experience_max": 5, "salary_min": 1_500_000, "salary_max": 2_500_000, "currency": "INR", "days_ago": 2},
+    {"external_id": "de-blr", "title": "Senior Data Engineer", "company": "Bluefin", "location": "Bengaluru, India",
+         "work_mode": "onsite", "description": "Own Kafka streaming pipelines and the warehouse.",
+         "skills": ("kafka", "python", "sql"), "experience_min": 5, "experience_max": 9,
+         "salary_min": 3_000_000, "salary_max": 4_500_000, "currency": "INR", "days_ago": 30},
+    {"external_id": "fe-hyd", "title": "Frontend Engineer", "company": "Cobalt", "location": "Hyderabad", "work_mode": "remote",
+         "description": "Build React interfaces with TypeScript.", "skills": ("react", "typescript"),
+         "experience_min": 1, "experience_max": 3, "salary_min": None, "salary_max": None, "currency": None, "days_ago": 1},
+    {"external_id": "ml-blr", "title": "Machine Learning Engineer", "company": "Driftwood", "location": "Bangalore",
+         "work_mode": "hybrid", "description": "Train PyTorch models and ship them with Docker.",
+         "skills": ("docker", "python", "pytorch"), "experience_min": 3, "experience_max": 6,
+         "salary_min": 2_500_000, "salary_max": 4_000_000, "currency": "INR", "days_ago": 10},
+    {"external_id": "ops-ggn", "title": "DevOps Engineer", "company": "Ember", "location": "Gurugram", "work_mode": "onsite",
+         "description": "Run Kubernetes clusters with Terraform.", "skills": ("kubernetes", "terraform"),
+         "experience_min": 4, "experience_max": 8, "salary_min": 120_000, "salary_max": 160_000, "currency": "USD", "days_ago": 5},
+    {"external_id": "de-old", "title": "Data Engineer", "company": "Fernway", "location": "Pune", "work_mode": "onsite",
+         "description": "Airflow pipelines for freight data.", "skills": ("airflow",), "experience_min": 1, "experience_max": 4,
+         "salary_min": None, "salary_max": None, "currency": None, "days_ago": 40},
 ]
 
 

@@ -271,7 +271,7 @@ def main() -> None:
     print(f"\n## Search latency, end to end in-process ({len(queries)} queries x {args.repeat})\n")
     print("| mode | p50 total | p95 total | p50 embed | p50 keyword SQL | p50 vector SQL |\n|---|---|---|---|---|---|")
     for mode, t in lat.items():
-        def cell(name, q="p50"):
+        def cell(name, q="p50", t=t):
             return f"{t[name][q]:.1f} ms" if name in t else "-"
         print(f"| {mode} | {cell('total_ms')} | {cell('total_ms', 'p95')} | {cell('embed_ms')} | {cell('keyword_ms')} | {cell('vector_ms')} |")
     print("\n## HNSW ef_search sweep on the job index (index forced; chunk-level recall@10 vs exact)\n")

@@ -16,7 +16,7 @@ phase 3 rolls back. One sync per source at a time is assumed (the scheduler enfo
 from collections import Counter
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from time import perf_counter
 from typing import TypeVar
 
@@ -61,8 +61,10 @@ class SyncSummary:
                 f"  reactivated  {self.reactivated:>7}",
                 f"  expired      {self.expired:>7}",
                 f"  unchanged    {self.unchanged:>7}",
-                f"  chunks embedded {self.chunks_embedded} in {self.embed_seconds:.1f}s "
-                f"({rate:.1f}/s); total {self.total_seconds:.1f}s",
+                (
+                    f"  chunks embedded {self.chunks_embedded} in {self.embed_seconds:.1f}s "
+                    f"({rate:.1f}/s); total {self.total_seconds:.1f}s"
+                ),
             ]
         )
 
@@ -130,7 +132,7 @@ def sync_jobs(
     now: datetime | None = None,
 ) -> SyncSummary:
     started = perf_counter()
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     by_key = {job.dedup_key: job for job in jobs}
     if len(by_key) != len(jobs):
         raise ValueError("batch has duplicate dedup keys; run loader.dedup_jobs first")

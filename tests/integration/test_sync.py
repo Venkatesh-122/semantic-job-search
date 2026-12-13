@@ -8,7 +8,7 @@ from jobsearch.ingest.sync import ExpiryGuardError, sync_jobs
 
 pytestmark = pytest.mark.integration
 
-CHUNKING = dict(chunk_tokens=256, chunk_overlap=32)
+CHUNKING = {"chunk_tokens": 256, "chunk_overlap": 32}
 
 
 @pytest.fixture

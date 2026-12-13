@@ -9,7 +9,7 @@ embeddings, and switching models re-embeds everything without any special migrat
 import dataclasses
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from jobsearch.domain import CleanJob
@@ -23,7 +23,7 @@ def _json_default(value: Any) -> str:
     if isinstance(value, datetime):
         if value.tzinfo is None:
             raise ValueError("naive datetime: give it a timezone before hashing")
-        return value.astimezone(timezone.utc).isoformat()  # same instant, same hash
+        return value.astimezone(UTC).isoformat()  # same instant, same hash
     raise TypeError(f"cannot hash {type(value).__name__}")
 
 

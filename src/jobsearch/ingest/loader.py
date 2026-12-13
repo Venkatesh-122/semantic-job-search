@@ -9,7 +9,7 @@ CSV contract (header names; extra columns are ignored):
 import csv
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from jobsearch.domain import CleanJob
@@ -64,7 +64,7 @@ def parse_datetime(raw: str | None) -> datetime:
         value = datetime.fromisoformat(text)  # dates and datetimes, with or without offset
     except ValueError:
         raise RowError(f"posted_at is not an ISO date: {raw!r}") from None
-    return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+    return value if value.tzinfo else value.replace(tzinfo=UTC)
 
 
 def parse_work_mode(raw: str | None, location_norm: str) -> str:

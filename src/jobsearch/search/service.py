@@ -1,7 +1,7 @@
 """Search orchestration: embed -> retrieve -> fuse -> (re-rank) -> explain."""
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from time import perf_counter
 from typing import Literal
 
@@ -63,7 +63,7 @@ class SearchService:
 
     def search(self, request: SearchRequest, now: datetime | None = None) -> SearchOutcome:
         settings = self._settings
-        now = now or datetime.now(timezone.utc)
+        now = now or datetime.now(UTC)
         timings: dict[str, float] = {}
         started = perf_counter()
         candidates_k = settings.candidate_k

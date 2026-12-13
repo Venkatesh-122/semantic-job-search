@@ -143,7 +143,8 @@ def explain(signals: Signals, profile: UserProfile, job: JobFacts, retrieval: st
         else:
             parts.append(f"location {job.location} not preferred")
     days = int(signals.age_days)
-    parts.append(f"posted {'today' if days == 0 else f'{days} days ago'} (recency {signals.recency:.2f})")
+    age = "today" if days == 0 else "yesterday" if days == 1 else f"{days} days ago"
+    parts.append(f"posted {age} (recency {signals.recency:.2f})")
     if profile.experience_years is not None:
         span = f"{job.experience_min if job.experience_min is not None else '?'}-" \
                f"{job.experience_max if job.experience_max is not None else '?'}y"

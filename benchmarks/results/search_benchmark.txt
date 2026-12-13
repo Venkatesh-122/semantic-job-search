@@ -1,0 +1,56 @@
+# benchmark run inside the API container (docker compose run --rm --no-deps api ...)
+## Index and table sizes (1515 active jobs, 1515 chunks)
+| relation | size |
+|---|---|
+| jobs | 2.50 MB |
+| job_embeddings | 1.44 MB |
+| ix_job_embeddings_embedding_hnsw | 3.17 MB |
+| ix_jobs_search_tsv_active | 0.33 MB |
+| pk_job_embeddings | 0.06 MB |
+| uq_jobs_dedup_key | 0.12 MB |
+| jobs (total incl. indexes, TOAST) | 4.52 MB |
+| job_embeddings (total incl. indexes, TOAST) | 7.32 MB |
+## Search latency, end to end in-process (28 queries x 5)
+| mode | p50 total | p95 total | p50 embed | p50 keyword SQL | p50 vector SQL |
+|---|---|---|---|---|---|
+| keyword | 7.5 ms | 14.6 ms | - | 5.2 ms | - |
+| vector | 27.7 ms | 32.1 ms | 14.5 ms | - | 10.3 ms |
+| hybrid | 32.5 ms | 38.6 ms | 13.9 ms | 6.4 ms | 9.2 ms |
+## HNSW ef_search sweep on the job index (index forced; chunk-level recall@10 vs exact)
+| search | recall@10 | server p50 | server p95 | client p50 | client p95 |
+|---|---|---|---|---|---|
+| exact | 1.000 | 4.44 ms | 8.75 ms | 4.60 ms | 10.92 ms |
+| HNSW ef_search=10 | 0.904 | 0.23 ms | 0.32 ms | 0.95 ms | 1.45 ms |
+| HNSW ef_search=20 | 0.993 | 0.34 ms | 0.55 ms | 1.16 ms | 1.85 ms |
+| HNSW ef_search=40 | 1.000 | 0.45 ms | 1.29 ms | 1.24 ms | 3.86 ms |
+| HNSW ef_search=100 | 1.000 | 1.22 ms | 1.99 ms | 3.36 ms | 4.03 ms |
+| HNSW ef_search=200 | 1.000 | 2.27 ms | 3.27 ms | 4.66 ms | 5.86 ms |
+## Embedding throughput (64 stored chunks, CPU)
+| batch size | chunks/s | tokens/s | avg tokens/chunk |
+|---|---|---|---|
+| 16 | 30.3 | 5402 | 178 |
+| 32 | 29.9 | 5315 | 178 |
+| 64 | 28.8 | 5124 | 178 |
+saved /tmp/bench.json
+## HNSW vs exact search at 100,000 clustered vectors (50 queries)
+COPY 0.6s | HNSW build 13.9s | index 195.32 MB | heap 156.50 MB | planner picks HNSW unforced: True
+| search | recall@10 | server p50 | server p95 | client p50 | client p95 |
+|---|---|---|---|---|---|
+| exact | 1.000 | 37.58 ms | 53.74 ms | 34.18 ms | 44.60 ms |
+| HNSW ef_search=10 | 0.912 | 0.47 ms | 0.76 ms | 1.81 ms | 3.56 ms |
+| HNSW ef_search=20 | 1.000 | 0.44 ms | 0.99 ms | 1.90 ms | 3.10 ms |
+| HNSW ef_search=40 | 1.000 | 0.41 ms | 0.73 ms | 1.22 ms | 2.01 ms |
+| HNSW ef_search=100 | 1.000 | 0.70 ms | 1.61 ms | 2.05 ms | 3.64 ms |
+| HNSW ef_search=200 | 1.000 | 1.97 ms | 3.13 ms | 3.58 ms | 5.54 ms |
+| HNSW ef_search=400 | 1.000 | 5.74 ms | 7.88 ms | 8.12 ms | 11.46 ms |
+## HNSW vs exact search at 100,000 uniform vectors (50 queries)
+COPY 0.5s | HNSW build 36.6s | index 195.32 MB | heap 156.50 MB | planner picks HNSW unforced: True
+| search | recall@10 | server p50 | server p95 | client p50 | client p95 |
+|---|---|---|---|---|---|
+| exact | 1.000 | 29.83 ms | 38.14 ms | 28.15 ms | 37.01 ms |
+| HNSW ef_search=10 | 0.010 | 0.67 ms | 1.00 ms | 2.62 ms | 4.09 ms |
+| HNSW ef_search=20 | 0.026 | 1.11 ms | 1.56 ms | 2.47 ms | 3.32 ms |
+| HNSW ef_search=40 | 0.068 | 2.03 ms | 3.24 ms | 3.45 ms | 5.15 ms |
+| HNSW ef_search=100 | 0.132 | 4.21 ms | 6.22 ms | 5.62 ms | 7.14 ms |
+| HNSW ef_search=200 | 0.246 | 8.61 ms | 11.85 ms | 10.10 ms | 13.79 ms |
+| HNSW ef_search=400 | 0.392 | 16.32 ms | 23.61 ms | 17.47 ms | 24.46 ms |

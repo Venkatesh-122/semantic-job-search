@@ -19,7 +19,7 @@ _BLOCK_TAGS = [
 _DROP_TAGS = ["script", "style", "noscript", "template", "head"]
 
 # Zero-width characters and soft hyphens: invisible, but they split words for the tokenizer.
-_INVISIBLE = dict.fromkeys(map(ord, "​‌‍⁠﻿­"), None)
+_INVISIBLE = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff\u00ad"), None)
 
 _LOOKS_LIKE_HTML = re.compile(r"</?[a-zA-Z][^>]*>|&[a-zA-Z]+;|&#x?[0-9a-fA-F]+;")
 # Some feeds escape their HTML twice ("&lt;p&gt;"): one pass yields "<p>", the next strips it.

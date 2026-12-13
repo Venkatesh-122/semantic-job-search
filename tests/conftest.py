@@ -6,7 +6,7 @@ latest revision once per run; they skip (with the reason printed) when Postgres 
 
 import itertools
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -37,22 +37,22 @@ def make_clean_job():
     """Build a valid CleanJob; keyword arguments override any field."""
 
     def _make(**overrides) -> CleanJob:
-        fields = dict(
-            source="test",
-            external_id="ext-1",
-            title="Data Engineer",
-            company="Acme",
-            location="Bangalore",
-            work_mode="hybrid",
-            description="Build batch data pipelines.",
-            posted_at=datetime(2026, 12, 1, tzinfo=timezone.utc),
-            skills=("python", "sql"),
-            experience_min=2,
-            experience_max=5,
-            salary_min=1_200_000,
-            salary_max=2_000_000,
-            currency="INR",
-        )
+        fields = {
+            "source": "test",
+            "external_id": "ext-1",
+            "title": "Data Engineer",
+            "company": "Acme",
+            "location": "Bangalore",
+            "work_mode": "hybrid",
+            "description": "Build batch data pipelines.",
+            "posted_at": datetime(2026, 12, 1, tzinfo=UTC),
+            "skills": ("python", "sql"),
+            "experience_min": 2,
+            "experience_max": 5,
+            "salary_min": 1_200_000,
+            "salary_max": 2_000_000,
+            "currency": "INR",
+        }
         fields.update(overrides)
         return CleanJob(**fields)
 
@@ -103,26 +103,26 @@ def make_job():
 
     def _make(**overrides) -> Job:
         n = next(counter)
-        fields = dict(
-            source="test",
-            external_id=f"ext-{n}",
-            dedup_key=f"job-{n}",
-            title="Data Engineer",
-            company="Acme",
-            location="Bangalore",
-            location_norm="bangalore",
-            work_mode="hybrid",
-            experience_min=2,
-            experience_max=5,
-            salary_min=1_200_000,
-            salary_max=2_000_000,
-            currency="INR",
-            description="Build batch data pipelines.",
-            skills=["python", "sql"],
-            posted_at=datetime(2026, 12, 1, tzinfo=timezone.utc),
-            content_hash="c" * 64,
-            embed_hash="e" * 64,
-        )
+        fields = {
+            "source": "test",
+            "external_id": f"ext-{n}",
+            "dedup_key": f"job-{n}",
+            "title": "Data Engineer",
+            "company": "Acme",
+            "location": "Bangalore",
+            "location_norm": "bangalore",
+            "work_mode": "hybrid",
+            "experience_min": 2,
+            "experience_max": 5,
+            "salary_min": 1_200_000,
+            "salary_max": 2_000_000,
+            "currency": "INR",
+            "description": "Build batch data pipelines.",
+            "skills": ["python", "sql"],
+            "posted_at": datetime(2026, 12, 1, tzinfo=UTC),
+            "content_hash": "c" * 64,
+            "embed_hash": "e" * 64,
+        }
         fields.update(overrides)
         return Job(**fields)
 

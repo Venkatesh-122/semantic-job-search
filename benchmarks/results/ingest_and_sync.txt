@@ -1,0 +1,34 @@
+=== ingest v1
+Loaded data/jobs_v1.csv: 1535 rows -> 1500 jobs (5 rejected, 30 duplicates merged)
+
+  embedded 512/1500 chunks
+  embedded 1024/1500 chunks
+  embedded 1500/1500 chunks
+Sync summary (expire_missing=False):
+  new             1500
+  changed            0   (re-embedded 0)
+  reactivated        0
+  expired            0
+  unchanged          0
+  chunks embedded 1500 in 49.2s (30.5/s); total 52.3s
+=== sync v2
+Loaded data/jobs_v2.csv: 1550 rows -> 1515 jobs (5 rejected, 30 duplicates merged)
+
+  embedded 120/120 chunks
+Sync summary (expire_missing=True):
+  new               75
+  changed          120   (re-embedded 45)
+  reactivated        0
+  expired           60
+  unchanged       1320
+  chunks embedded 120 in 4.1s (29.2/s); total 4.6s
+=== sync v2 again
+Loaded data/jobs_v2.csv: 1550 rows -> 1515 jobs (5 rejected, 30 duplicates merged)
+
+Sync summary (expire_missing=True):
+  new                0
+  changed            0   (re-embedded 0)
+  reactivated        0
+  expired            0
+  unchanged       1515
+  chunks embedded 0 in 0.0s (0.0/s); total 0.2s

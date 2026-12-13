@@ -26,7 +26,7 @@ def test_leaves_plain_text_with_angle_brackets_alone():
 
 def test_normalizes_unicode_and_whitespace_in_single_line_fields():
     # non-breaking space, tabs, zero-width space, "ﬁ" ligature, full-width letters
-    raw = "Senior  Data\t\tEngineer​ ﬁnance  ＡＩ"
+    raw = "Senior  Data\t\tEngineer\u200b ﬁnance  ＡＩ"
     assert clean_field(raw) == "Senior Data Engineer finance AI"
 
 

@@ -1,3 +1,4 @@
+import itertools
 import re
 
 import pytest
@@ -48,7 +49,7 @@ def test_every_chunk_fits_the_model_and_repeats_the_header():
 
 def test_consecutive_chunks_overlap_and_together_cover_the_text():
     chunks = chunk_text("T | C | L", NUMBERED_TEXT, WORDS, chunk_tokens=64, overlap=8)
-    for previous, following in zip(chunks, chunks[1:]):
+    for previous, following in itertools.pairwise(chunks):
         assert _body(following).split()[:8] == _body(previous).split()[-8:]
     covered = set().union(*(_body(c).split() for c in chunks))
     assert covered == set(NUMBERED_TEXT.split())

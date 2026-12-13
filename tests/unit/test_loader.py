@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -42,13 +42,13 @@ def test_parses_and_normalizes_fields(csv_path, tmp_path):
     assert job.description == "Build Airflow pipelines"
     assert job.work_mode == "hybrid" and job.source == "feed"
     assert {"kubernetes", "postgresql", "airflow"} <= set(job.skills)  # feed + extracted
-    assert job.posted_at == datetime(2026, 11, 20, tzinfo=timezone.utc)
+    assert job.posted_at == datetime(2026, 11, 20, tzinfo=UTC)
 
 
 def test_infers_remote_work_mode_and_converts_offsets_to_utc(csv_path):
     jobs = {job.external_id: job for job in load_csv(csv_path).jobs}
     assert jobs["4"].work_mode == "remote"  # blank work_mode, remote location
-    assert jobs["2"].posted_at == datetime(2026, 11, 25, 4, 30, tzinfo=timezone.utc)
+    assert jobs["2"].posted_at == datetime(2026, 11, 25, 4, 30, tzinfo=UTC)
 
 
 def test_missing_required_columns_fail_fast(tmp_path):

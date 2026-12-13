@@ -56,5 +56,15 @@ services:
         condition: service_completed_successfully
     restart: unless-stopped
 
+  # `docker compose run --rm generate` writes the synthetic feed to ./data, so the Docker route
+  # needs no Python on the host. root: the image's own user may not write to the host's folder.
+  generate:
+    image: jobsearch-api:local
+    profiles: ["tools"]   # not started by `docker compose up`
+    user: root
+    command: ["python", "scripts/generate_jobs.py", "--jobs", "1500"]
+    volumes:
+      - ./data:/app/data
+
 volumes:
   pgdata:

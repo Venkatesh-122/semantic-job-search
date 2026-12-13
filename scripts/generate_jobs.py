@@ -17,205 +17,205 @@ import csv
 import json
 import random
 from dataclasses import dataclass, replace
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from jobsearch.text.normalize import dedup_key
 
 FAMILIES = {
-    "data-engineer": dict(
-        titles=["Data Engineer", "Big Data Engineer", "ETL Developer"],
-        skills=["python", "sql", "spark", "airflow", "kafka", "dbt", "aws", "snowflake"],
-        summary="build and operate the data platform that feeds analytics and machine learning",
-        duties=["Design, build and operate batch and streaming data pipelines",
+    "data-engineer": {
+        "titles": ["Data Engineer", "Big Data Engineer", "ETL Developer"],
+        "skills": ["python", "sql", "spark", "airflow", "kafka", "dbt", "aws", "snowflake"],
+        "summary": "build and operate the data platform that feeds analytics and machine learning",
+        "duties": ["Design, build and operate batch and streaming data pipelines",
                 "Model warehouse tables and maintain data quality checks",
                 "Own ingestion from event streams and third-party APIs",
                 "Tune slow queries and partition large datasets for cost and speed",
-                "Set up orchestration, alerting and backfills for critical workflows"]),
-    "analytics-engineer": dict(
-        titles=["Analytics Engineer", "BI Engineer"],
-        skills=["sql", "dbt", "snowflake", "bigquery", "python", "tableau", "power bi"],
-        summary="turn raw data into trusted, well-modeled datasets for the business",
-        duties=["Build and document dbt models used across the company",
+                "Set up orchestration, alerting and backfills for critical workflows"]},
+    "analytics-engineer": {
+        "titles": ["Analytics Engineer", "BI Engineer"],
+        "skills": ["sql", "dbt", "snowflake", "bigquery", "python", "tableau", "power bi"],
+        "summary": "turn raw data into trusted, well-modeled datasets for the business",
+        "duties": ["Build and document dbt models used across the company",
                 "Define company metrics with finance and product teams",
                 "Maintain the semantic layer and self-serve dashboards",
-                "Review SQL for correctness and performance"]),
-    "ml-engineer": dict(
-        titles=["Machine Learning Engineer", "ML Engineer", "Applied ML Engineer"],
-        skills=["python", "pytorch", "machine learning", "scikit-learn", "docker", "kubernetes", "aws", "spark"],
-        summary="take models from notebook to production and keep them healthy",
-        duties=["Train, evaluate and ship ranking and prediction models",
+                "Review SQL for correctness and performance"]},
+    "ml-engineer": {
+        "titles": ["Machine Learning Engineer", "ML Engineer", "Applied ML Engineer"],
+        "skills": ["python", "pytorch", "machine learning", "scikit-learn", "docker", "kubernetes", "aws", "spark"],
+        "summary": "take models from notebook to production and keep them healthy",
+        "duties": ["Train, evaluate and ship ranking and prediction models",
                 "Build feature pipelines and model serving infrastructure",
                 "Monitor models for drift and run retraining jobs",
-                "Run offline evaluations and online experiments"]),
-    "genai": dict(
-        titles=["Generative AI Engineer", "LLM Engineer", "NLP Engineer"],
-        skills=["python", "llm", "nlp", "pytorch", "fastapi", "docker", "machine learning"],
-        summary="build product features on top of large language models",
-        duties=["Build retrieval-augmented generation pipelines over company documents",
+                "Run offline evaluations and online experiments"]},
+    "genai": {
+        "titles": ["Generative AI Engineer", "LLM Engineer", "NLP Engineer"],
+        "skills": ["python", "llm", "nlp", "pytorch", "fastapi", "docker", "machine learning"],
+        "summary": "build product features on top of large language models",
+        "duties": ["Build retrieval-augmented generation pipelines over company documents",
                 "Design prompts, evaluation sets and guardrails for LLM features",
                 "Fine-tune and serve open models with low latency",
-                "Measure hallucination rates and answer quality"]),
-    "data-scientist": dict(
-        titles=["Data Scientist", "Applied Scientist"],
-        skills=["python", "statistics", "machine learning", "sql", "pandas", "scikit-learn", "a/b testing"],
-        summary="answer product questions with data and build predictive models",
-        duties=["Design and analyze A/B experiments",
+                "Measure hallucination rates and answer quality"]},
+    "data-scientist": {
+        "titles": ["Data Scientist", "Applied Scientist"],
+        "skills": ["python", "statistics", "machine learning", "sql", "pandas", "scikit-learn", "a/b testing"],
+        "summary": "answer product questions with data and build predictive models",
+        "duties": ["Design and analyze A/B experiments",
                 "Build forecasting and propensity models",
                 "Present findings to leadership with clear narratives",
-                "Define north-star metrics with product managers"]),
-    "data-analyst": dict(
-        titles=["Data Analyst", "Business Intelligence Analyst", "Product Analyst"],
-        skills=["sql", "excel", "tableau", "power bi", "statistics", "python"],
-        summary="help teams make decisions with reliable reporting",
-        duties=["Build dashboards and weekly business reviews",
+                "Define north-star metrics with product managers"]},
+    "data-analyst": {
+        "titles": ["Data Analyst", "Business Intelligence Analyst", "Product Analyst"],
+        "skills": ["sql", "excel", "tableau", "power bi", "statistics", "python"],
+        "summary": "help teams make decisions with reliable reporting",
+        "duties": ["Build dashboards and weekly business reviews",
                 "Write SQL to answer ad-hoc questions from stakeholders",
                 "Track funnel and retention metrics",
-                "Automate recurring reports in spreadsheets and BI tools"]),
-    "backend-python": dict(
-        titles=["Backend Engineer", "Python Developer", "Software Engineer - Backend"],
-        skills=["python", "django", "fastapi", "postgresql", "redis", "docker", "aws", "rest api"],
-        summary="design and run the APIs behind our web and mobile apps",
-        duties=["Design REST APIs and data models",
+                "Automate recurring reports in spreadsheets and BI tools"]},
+    "backend-python": {
+        "titles": ["Backend Engineer", "Python Developer", "Software Engineer - Backend"],
+        "skills": ["python", "django", "fastapi", "postgresql", "redis", "docker", "aws", "rest api"],
+        "summary": "design and run the APIs behind our web and mobile apps",
+        "duties": ["Design REST APIs and data models",
                 "Improve latency and reliability of high-traffic services",
                 "Write tests and review code with care",
-                "Own services in production as part of an on-call rotation"]),
-    "backend-java": dict(
-        titles=["Java Developer", "Backend Engineer (Java)", "Software Engineer - Java"],
-        skills=["java", "spring boot", "kafka", "mysql", "docker", "kubernetes", "rest api"],
-        summary="build the transaction services at the core of our platform",
-        duties=["Build microservices with Spring Boot",
+                "Own services in production as part of an on-call rotation"]},
+    "backend-java": {
+        "titles": ["Java Developer", "Backend Engineer (Java)", "Software Engineer - Java"],
+        "skills": ["java", "spring boot", "kafka", "mysql", "docker", "kubernetes", "rest api"],
+        "summary": "build the transaction services at the core of our platform",
+        "duties": ["Build microservices with Spring Boot",
                 "Integrate event-driven workflows over Kafka",
                 "Optimize JVM performance and database access",
-                "Take part in system design reviews"]),
-    "backend-go": dict(
-        titles=["Go Developer", "Backend Engineer (Golang)"],
-        skills=["go", "postgresql", "redis", "docker", "kubernetes", "aws", "grpc"],
-        summary="write fast, reliable services that other teams build on",
-        duties=["Write concurrent, well-tested services in Golang",
+                "Take part in system design reviews"]},
+    "backend-go": {
+        "titles": ["Go Developer", "Backend Engineer (Golang)"],
+        "skills": ["go", "postgresql", "redis", "docker", "kubernetes", "aws", "grpc"],
+        "summary": "write fast, reliable services that other teams build on",
+        "duties": ["Write concurrent, well-tested services in Golang",
                 "Build internal platforms used by other engineering teams",
                 "Profile services and remove performance bottlenecks",
-                "Design gRPC and REST interfaces"]),
-    "frontend": dict(
-        titles=["Frontend Engineer", "UI Developer", "React Developer"],
-        skills=["javascript", "typescript", "react", "html", "css", "graphql", "figma"],
-        summary="craft fast, accessible interfaces that customers love",
-        duties=["Build responsive, accessible user interfaces",
+                "Design gRPC and REST interfaces"]},
+    "frontend": {
+        "titles": ["Frontend Engineer", "UI Developer", "React Developer"],
+        "skills": ["javascript", "typescript", "react", "html", "css", "graphql", "figma"],
+        "summary": "craft fast, accessible interfaces that customers love",
+        "duties": ["Build responsive, accessible user interfaces",
                 "Turn Figma designs into reusable components",
                 "Improve page load performance and Core Web Vitals",
-                "Write unit and end-to-end tests for UI flows"]),
-    "fullstack": dict(
-        titles=["Full Stack Developer", "Full Stack Engineer"],
-        skills=["javascript", "typescript", "react", "node.js", "postgresql", "mongodb", "aws", "docker"],
-        summary="ship product features end to end, from database to UI",
-        duties=["Ship features from the database schema to the UI",
+                "Write unit and end-to-end tests for UI flows"]},
+    "fullstack": {
+        "titles": ["Full Stack Developer", "Full Stack Engineer"],
+        "skills": ["javascript", "typescript", "react", "node.js", "postgresql", "mongodb", "aws", "docker"],
+        "summary": "ship product features end to end, from database to UI",
+        "duties": ["Ship features from the database schema to the UI",
                 "Build APIs in Node.js and screens in React",
                 "Own deployment pipelines and monitoring",
-                "Work directly with customers to refine requirements"]),
-    "devops": dict(
-        titles=["DevOps Engineer", "Site Reliability Engineer", "Platform Engineer"],
-        skills=["kubernetes", "docker", "terraform", "aws", "ci/cd", "linux", "python", "gcp"],
-        summary="keep our infrastructure reliable and our releases boring",
-        duties=["Run Kubernetes clusters and the deployment platform",
+                "Work directly with customers to refine requirements"]},
+    "devops": {
+        "titles": ["DevOps Engineer", "Site Reliability Engineer", "Platform Engineer"],
+        "skills": ["kubernetes", "docker", "terraform", "aws", "ci/cd", "linux", "python", "gcp"],
+        "summary": "keep our infrastructure reliable and our releases boring",
+        "duties": ["Run Kubernetes clusters and the deployment platform",
                 "Manage infrastructure as code with Terraform",
                 "Improve CI/CD pipelines and release safety",
-                "Define SLOs and lead incident response"]),
-    "cloud-architect": dict(
-        titles=["Cloud Architect", "Solutions Architect - Cloud"],
-        skills=["aws", "azure", "gcp", "terraform", "kubernetes", "linux"],
-        summary="design secure, cost-efficient cloud platforms",
-        duties=["Design landing zones and multi-account cloud setups",
+                "Define SLOs and lead incident response"]},
+    "cloud-architect": {
+        "titles": ["Cloud Architect", "Solutions Architect - Cloud"],
+        "skills": ["aws", "azure", "gcp", "terraform", "kubernetes", "linux"],
+        "summary": "design secure, cost-efficient cloud platforms",
+        "duties": ["Design landing zones and multi-account cloud setups",
                 "Lead migrations from data centers to the cloud",
                 "Review architectures for cost, security and resilience",
-                "Advise teams on cloud best practices"]),
-    "security": dict(
-        titles=["Security Engineer", "Application Security Engineer"],
-        skills=["python", "linux", "aws", "kubernetes", "threat modeling", "penetration testing"],
-        summary="make security the easy default for every engineering team",
-        duties=["Run threat modeling and secure design reviews",
+                "Advise teams on cloud best practices"]},
+    "security": {
+        "titles": ["Security Engineer", "Application Security Engineer"],
+        "skills": ["python", "linux", "aws", "kubernetes", "threat modeling", "penetration testing"],
+        "summary": "make security the easy default for every engineering team",
+        "duties": ["Run threat modeling and secure design reviews",
                 "Build security tooling into CI pipelines",
                 "Triage vulnerabilities and coordinate fixes",
-                "Harden cloud and container infrastructure"]),
-    "qa": dict(
-        titles=["QA Automation Engineer", "SDET", "Test Automation Engineer"],
-        skills=["selenium", "python", "java", "ci/cd", "rest api", "git"],
-        summary="build the automated safety net that lets us ship daily",
-        duties=["Build automated UI and API test suites",
+                "Harden cloud and container infrastructure"]},
+    "qa": {
+        "titles": ["QA Automation Engineer", "SDET", "Test Automation Engineer"],
+        "skills": ["selenium", "python", "java", "ci/cd", "rest api", "git"],
+        "summary": "build the automated safety net that lets us ship daily",
+        "duties": ["Build automated UI and API test suites",
                 "Integrate tests into CI pipelines",
                 "Own test plans for major releases",
-                "Track flaky tests and quality metrics"]),
-    "android": dict(
-        titles=["Android Developer", "Mobile Engineer (Android)"],
-        skills=["kotlin", "android", "java", "rest api", "git"],
-        summary="build the Android app used by millions of customers",
-        duties=["Build Android features in Kotlin",
+                "Track flaky tests and quality metrics"]},
+    "android": {
+        "titles": ["Android Developer", "Mobile Engineer (Android)"],
+        "skills": ["kotlin", "android", "java", "rest api", "git"],
+        "summary": "build the Android app used by millions of customers",
+        "duties": ["Build Android features in Kotlin",
                 "Improve app startup time and crash-free rate",
                 "Work with designers on native UI",
-                "Publish releases to the Play Store"]),
-    "ios": dict(
-        titles=["iOS Developer", "Mobile Engineer (iOS)"],
-        skills=["swift", "ios", "rest api", "git"],
-        summary="build a polished, fast iOS app",
-        duties=["Build iOS features in Swift and SwiftUI",
+                "Publish releases to the Play Store"]},
+    "ios": {
+        "titles": ["iOS Developer", "Mobile Engineer (iOS)"],
+        "skills": ["swift", "ios", "rest api", "git"],
+        "summary": "build a polished, fast iOS app",
+        "duties": ["Build iOS features in Swift and SwiftUI",
                 "Improve app performance and accessibility",
                 "Ship releases through the App Store",
-                "Write unit and UI tests"]),
-    "flutter": dict(
-        titles=["Flutter Developer", "Cross-platform Mobile Developer"],
-        skills=["flutter", "android", "ios", "rest api", "git"],
-        summary="ship one codebase to Android and iOS",
-        duties=["Build cross-platform features in Flutter",
+                "Write unit and UI tests"]},
+    "flutter": {
+        "titles": ["Flutter Developer", "Cross-platform Mobile Developer"],
+        "skills": ["flutter", "android", "ios", "rest api", "git"],
+        "summary": "ship one codebase to Android and iOS",
+        "duties": ["Build cross-platform features in Flutter",
                 "Integrate native modules when needed",
                 "Keep the app fast on low-end devices",
-                "Automate builds and store releases"]),
-    "product-manager": dict(
-        titles=["Product Manager", "Technical Product Manager"],
-        skills=["a/b testing", "sql", "figma", "roadmapping", "stakeholder management"],
-        summary="decide what we build next and why",
-        duties=["Own the roadmap for a product area",
+                "Automate builds and store releases"]},
+    "product-manager": {
+        "titles": ["Product Manager", "Technical Product Manager"],
+        "skills": ["a/b testing", "sql", "figma", "roadmapping", "stakeholder management"],
+        "summary": "decide what we build next and why",
+        "duties": ["Own the roadmap for a product area",
                 "Write clear specs and prioritize with engineering",
                 "Run discovery interviews with customers",
-                "Define success metrics and review experiment results"]),
-    "ux-designer": dict(
-        titles=["Product Designer", "UX Designer"],
-        skills=["figma", "user research", "prototyping", "design systems"],
-        summary="design simple experiences for complex workflows",
-        duties=["Design user flows and high-fidelity screens in Figma",
+                "Define success metrics and review experiment results"]},
+    "ux-designer": {
+        "titles": ["Product Designer", "UX Designer"],
+        "skills": ["figma", "user research", "prototyping", "design systems"],
+        "summary": "design simple experiences for complex workflows",
+        "duties": ["Design user flows and high-fidelity screens in Figma",
                 "Run usability tests and user research",
                 "Contribute to our design system",
-                "Partner with engineers through implementation"]),
-    "dba": dict(
-        titles=["Database Administrator", "Database Reliability Engineer"],
-        skills=["postgresql", "mysql", "linux", "aws", "sql"],
-        summary="keep our databases fast, safe and recoverable",
-        duties=["Run and upgrade PostgreSQL and MySQL clusters",
+                "Partner with engineers through implementation"]},
+    "dba": {
+        "titles": ["Database Administrator", "Database Reliability Engineer"],
+        "skills": ["postgresql", "mysql", "linux", "aws", "sql"],
+        "summary": "keep our databases fast, safe and recoverable",
+        "duties": ["Run and upgrade PostgreSQL and MySQL clusters",
                 "Tune queries, indexes and vacuum settings",
                 "Own backups, replication and disaster recovery",
-                "Automate routine database operations"]),
-    "search-engineer": dict(
-        titles=["Search Engineer", "Relevance Engineer"],
-        skills=["elasticsearch", "python", "java", "machine learning", "nlp"],
-        summary="make sure customers find the right thing on the first try",
-        duties=["Improve ranking quality for product search",
+                "Automate routine database operations"]},
+    "search-engineer": {
+        "titles": ["Search Engineer", "Relevance Engineer"],
+        "skills": ["elasticsearch", "python", "java", "machine learning", "nlp"],
+        "summary": "make sure customers find the right thing on the first try",
+        "duties": ["Improve ranking quality for product search",
                 "Build indexing pipelines and query understanding",
                 "Run offline relevance evaluations and online tests",
-                "Tune Elasticsearch clusters for latency"]),
-    "engineering-manager": dict(
-        titles=["Engineering Manager", "Software Development Manager"],
-        skills=["java", "python", "aws", "hiring", "people management"],
-        summary="lead a team that owns critical backend systems",
-        duties=["Lead and grow a team of backend engineers",
+                "Tune Elasticsearch clusters for latency"]},
+    "engineering-manager": {
+        "titles": ["Engineering Manager", "Software Development Manager"],
+        "skills": ["java", "python", "aws", "hiring", "people management"],
+        "summary": "lead a team that owns critical backend systems",
+        "duties": ["Lead and grow a team of backend engineers",
                 "Run planning, hiring and performance reviews",
                 "Partner with product on roadmap and delivery",
-                "Raise the bar on reliability and code quality"]),
-    "technical-writer": dict(
-        titles=["Technical Writer", "Documentation Engineer"],
-        skills=["git", "rest api", "docs as code"],
-        summary="make our APIs easy to learn and use",
-        duties=["Write API references and getting-started guides",
+                "Raise the bar on reliability and code quality"]},
+    "technical-writer": {
+        "titles": ["Technical Writer", "Documentation Engineer"],
+        "skills": ["git", "rest api", "docs as code"],
+        "summary": "make our APIs easy to learn and use",
+        "duties": ["Write API references and getting-started guides",
                 "Maintain docs-as-code pipelines",
                 "Work with engineers to document new features",
-                "Measure and improve documentation quality"]),
+                "Measure and improve documentation quality"]},
 }
 
 RELATED = {
@@ -521,8 +521,8 @@ def main() -> None:
     parser.add_argument("--as-of", default=None, help="ISO date the postings are relative to (default: today)")
     parser.add_argument("--out", type=Path, default=Path("data"))
     args = parser.parse_args()
-    as_of = (datetime.fromisoformat(args.as_of) if args.as_of else datetime.now(timezone.utc)).replace(
-        tzinfo=timezone.utc, minute=0, second=0, microsecond=0)
+    as_of = (datetime.fromisoformat(args.as_of) if args.as_of else datetime.now(UTC)).replace(
+        tzinfo=UTC, minute=0, second=0, microsecond=0)
 
     gen = Generator(args.seed, as_of)
     jobs = [gen.job() for _ in range(args.jobs)]

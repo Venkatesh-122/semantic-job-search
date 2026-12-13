@@ -1,0 +1,747 @@
+[
+  {
+    "mode": "keyword",
+    "recall@10": 0.26848915409392793,
+    "ndcg@10": 0.4832764447362965,
+    "oracle_recall@10": 0.729872647749905,
+    "queries": 28,
+    "per_query": [
+      {
+        "query": "airflow and spark data pipelines job in pune",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "ETL developer jobs in Bengaluru",
+        "recall": 0.3,
+        "ndcg": 0.9363792118010483
+      },
+      {
+        "query": "senior machine learning engineer pytorch bangalore",
+        "recall": 0.02702702702702703,
+        "ndcg": 0.09478836436955078
+      },
+      {
+        "query": "applied ML role in hyderabad deploying models to production",
+        "recall": 0.07142857142857142,
+        "ndcg": 0.37485318001944856
+      },
+      {
+        "query": "remote generative AI engineer working on LLM applications",
+        "recall": 0.2,
+        "ndcg": 0.5887600430216148
+      },
+      {
+        "query": "data scientist with A/B testing experience in mumbai",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "SQL and Tableau analyst job in chennai",
+        "recall": 0.13333333333333333,
+        "ndcg": 0.5061450999633262
+      },
+      {
+        "query": "dbt and snowflake analytics engineering role bangalore",
+        "recall": 0.06382978723404255,
+        "ndcg": 0.4690000933206747
+      },
+      {
+        "query": "python django backend developer pune",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "java spring boot microservices hyderabad",
+        "recall": 1.0,
+        "ndcg": 1.0
+      },
+      {
+        "query": "golang backend engineer bangalore",
+        "recall": 0.5333333333333333,
+        "ndcg": 0.8701249883466592
+      },
+      {
+        "query": "react UI developer hyderabad",
+        "recall": 0.2857142857142857,
+        "ndcg": 0.7360600967825949
+      },
+      {
+        "query": "full stack node and react developer noida",
+        "recall": 0.2222222222222222,
+        "ndcg": 0.6509524762142211
+      },
+      {
+        "query": "kubernetes terraform devops engineer gurugram",
+        "recall": 0.23076923076923078,
+        "ndcg": 0.5408653121501323
+      },
+      {
+        "query": "cloud architect for AWS and Azure migrations, remote",
+        "recall": 0.3888888888888889,
+        "ndcg": 0.800693766409882
+      },
+      {
+        "query": "application security engineer bangalore",
+        "recall": 0.7,
+        "ndcg": 0.800693766409882
+      },
+      {
+        "query": "selenium test automation engineer chennai",
+        "recall": 0.2,
+        "ndcg": 0.33916020527361607
+      },
+      {
+        "query": "android kotlin developer pune",
+        "recall": 0.35294117647058826,
+        "ndcg": 0.727329844310522
+      },
+      {
+        "query": "iOS swift developer bengaluru",
+        "recall": 0.3333333333333333,
+        "ndcg": 0.8701249883466592
+      },
+      {
+        "query": "technical product manager mumbai",
+        "recall": 0.2,
+        "ndcg": 0.33916020527361607
+      },
+      {
+        "query": "product designer figma bangalore",
+        "recall": 0.38461538461538464,
+        "ndcg": 0.6489315753318465
+      },
+      {
+        "query": "postgresql database administrator hyderabad",
+        "recall": 0.5,
+        "ndcg": 0.6489315753318465
+      },
+      {
+        "query": "search relevance engineer elasticsearch bangalore",
+        "recall": 0.45454545454545453,
+        "ndcg": 1.0
+      },
+      {
+        "query": "engineering manager leading backend teams in pune",
+        "recall": 0.4,
+        "ndcg": 0.2090905274901754
+      },
+      {
+        "query": "senior data engineer new york",
+        "recall": 0.25,
+        "ndcg": 0.123151194370365
+      },
+      {
+        "query": "machine learning engineer san francisco",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "junior frontend developer remote",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "lead devops engineer hyderabad",
+        "recall": 0.2857142857142857,
+        "ndcg": 0.25654393807862047
+      }
+    ]
+  },
+  {
+    "mode": "vector",
+    "recall@10": 0.23778553692173396,
+    "ndcg@10": 0.41106505938730636,
+    "oracle_recall@10": 0.729872647749905,
+    "queries": 28,
+    "per_query": [
+      {
+        "query": "airflow and spark data pipelines job in pune",
+        "recall": 0.18181818181818182,
+        "ndcg": 0.24536691095321556
+      },
+      {
+        "query": "ETL developer jobs in Bengaluru",
+        "recall": 0.26666666666666666,
+        "ndcg": 0.8643145546088337
+      },
+      {
+        "query": "senior machine learning engineer pytorch bangalore",
+        "recall": 0.05405405405405406,
+        "ndcg": 0.2051166673279436
+      },
+      {
+        "query": "applied ML role in hyderabad deploying models to production",
+        "recall": 0.17857142857142858,
+        "ndcg": 0.4530920118504753
+      },
+      {
+        "query": "remote generative AI engineer working on LLM applications",
+        "recall": 0.15,
+        "ndcg": 0.20813399966316526
+      },
+      {
+        "query": "data scientist with A/B testing experience in mumbai",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "SQL and Tableau analyst job in chennai",
+        "recall": 0.13333333333333333,
+        "ndcg": 0.40376353167180096
+      },
+      {
+        "query": "dbt and snowflake analytics engineering role bangalore",
+        "recall": 0.0851063829787234,
+        "ndcg": 0.49828993591603105
+      },
+      {
+        "query": "python django backend developer pune",
+        "recall": 0.14285714285714285,
+        "ndcg": 0.3538449621880208
+      },
+      {
+        "query": "java spring boot microservices hyderabad",
+        "recall": 0.8571428571428571,
+        "ndcg": 0.8971754588393883
+      },
+      {
+        "query": "golang backend engineer bangalore",
+        "recall": 0.4666666666666667,
+        "ndcg": 0.7967610662472991
+      },
+      {
+        "query": "react UI developer hyderabad",
+        "recall": 0.2857142857142857,
+        "ndcg": 0.7360600967825949
+      },
+      {
+        "query": "full stack node and react developer noida",
+        "recall": 0.1111111111111111,
+        "ndcg": 0.3991296834144735
+      },
+      {
+        "query": "kubernetes terraform devops engineer gurugram",
+        "recall": 0.15384615384615385,
+        "ndcg": 0.34422787629016777
+      },
+      {
+        "query": "cloud architect for AWS and Azure migrations, remote",
+        "recall": 0.2222222222222222,
+        "ndcg": 0.54739836229935
+      },
+      {
+        "query": "application security engineer bangalore",
+        "recall": 0.6,
+        "ndcg": 0.727329844310522
+      },
+      {
+        "query": "selenium test automation engineer chennai",
+        "recall": 0.4,
+        "ndcg": 0.45997150797311026
+      },
+      {
+        "query": "android kotlin developer pune",
+        "recall": 0.29411764705882354,
+        "ndcg": 0.5330752584449809
+      },
+      {
+        "query": "iOS swift developer bengaluru",
+        "recall": 0.20833333333333334,
+        "ndcg": 0.5680035776621609
+      },
+      {
+        "query": "technical product manager mumbai",
+        "recall": 0.4,
+        "ndcg": 0.27167749775971967
+      },
+      {
+        "query": "product designer figma bangalore",
+        "recall": 0.3076923076923077,
+        "ndcg": 0.3542454231505416
+      },
+      {
+        "query": "postgresql database administrator hyderabad",
+        "recall": 0.5,
+        "ndcg": 0.6235744328990729
+      },
+      {
+        "query": "search relevance engineer elasticsearch bangalore",
+        "recall": 0.18181818181818182,
+        "ndcg": 0.40030566811860463
+      },
+      {
+        "query": "engineering manager leading backend teams in pune",
+        "recall": 0.4,
+        "ndcg": 0.5531464700081437
+      },
+      {
+        "query": "senior data engineer new york",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "machine learning engineer san francisco",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "junior frontend developer remote",
+        "recall": 0.07692307692307693,
+        "ndcg": 0.06581686446496139
+      },
+      {
+        "query": "lead devops engineer hyderabad",
+        "recall": 0.0,
+        "ndcg": 0.0
+      }
+    ]
+  },
+  {
+    "mode": "hybrid (k=10)",
+    "recall@10": 0.262825892161669,
+    "ndcg@10": 0.46583145143864935,
+    "oracle_recall@10": 0.729872647749905,
+    "queries": 28,
+    "per_query": [
+      {
+        "query": "airflow and spark data pipelines job in pune",
+        "recall": 0.18181818181818182,
+        "ndcg": 0.25420986144113134
+      },
+      {
+        "query": "ETL developer jobs in Bengaluru",
+        "recall": 0.3,
+        "ndcg": 0.9363792118010483
+      },
+      {
+        "query": "senior machine learning engineer pytorch bangalore",
+        "recall": 0.02702702702702703,
+        "ndcg": 0.11004588314904008
+      },
+      {
+        "query": "applied ML role in hyderabad deploying models to production",
+        "recall": 0.10714285714285714,
+        "ndcg": 0.3990220141846683
+      },
+      {
+        "query": "remote generative AI engineer working on LLM applications",
+        "recall": 0.2,
+        "ndcg": 0.4254608011063373
+      },
+      {
+        "query": "data scientist with A/B testing experience in mumbai",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "SQL and Tableau analyst job in chennai",
+        "recall": 0.13333333333333333,
+        "ndcg": 0.5061450999633262
+      },
+      {
+        "query": "dbt and snowflake analytics engineering role bangalore",
+        "recall": 0.0851063829787234,
+        "ndcg": 0.5224955967919309
+      },
+      {
+        "query": "python django backend developer pune",
+        "recall": 0.07142857142857142,
+        "ndcg": 0.1158470538408525
+      },
+      {
+        "query": "java spring boot microservices hyderabad",
+        "recall": 1.0,
+        "ndcg": 0.9911205770005564
+      },
+      {
+        "query": "golang backend engineer bangalore",
+        "recall": 0.5333333333333333,
+        "ndcg": 0.866947989864271
+      },
+      {
+        "query": "react UI developer hyderabad",
+        "recall": 0.2857142857142857,
+        "ndcg": 0.7360600967825949
+      },
+      {
+        "query": "full stack node and react developer noida",
+        "recall": 0.2222222222222222,
+        "ndcg": 0.5710254816923421
+      },
+      {
+        "query": "kubernetes terraform devops engineer gurugram",
+        "recall": 0.3076923076923077,
+        "ndcg": 0.5882273882954354
+      },
+      {
+        "query": "cloud architect for AWS and Azure migrations, remote",
+        "recall": 0.3333333333333333,
+        "ndcg": 0.6651928536555898
+      },
+      {
+        "query": "application security engineer bangalore",
+        "recall": 0.7,
+        "ndcg": 0.800693766409882
+      },
+      {
+        "query": "selenium test automation engineer chennai",
+        "recall": 0.2,
+        "ndcg": 0.33916020527361607
+      },
+      {
+        "query": "android kotlin developer pune",
+        "recall": 0.35294117647058826,
+        "ndcg": 0.7116179486056782
+      },
+      {
+        "query": "iOS swift developer bengaluru",
+        "recall": 0.25,
+        "ndcg": 0.7116179486056782
+      },
+      {
+        "query": "technical product manager mumbai",
+        "recall": 0.2,
+        "ndcg": 0.33916020527361607
+      },
+      {
+        "query": "product designer figma bangalore",
+        "recall": 0.38461538461538464,
+        "ndcg": 0.4915261823075979
+      },
+      {
+        "query": "postgresql database administrator hyderabad",
+        "recall": 0.5,
+        "ndcg": 0.6489315753318465
+      },
+      {
+        "query": "search relevance engineer elasticsearch bangalore",
+        "recall": 0.36363636363636365,
+        "ndcg": 0.8236998933965708
+      },
+      {
+        "query": "engineering manager leading backend teams in pune",
+        "recall": 0.4,
+        "ndcg": 0.3835663673713356
+      },
+      {
+        "query": "senior data engineer new york",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "machine learning engineer san francisco",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "junior frontend developer remote",
+        "recall": 0.07692307692307693,
+        "ndcg": 0.046004014040457224
+      },
+      {
+        "query": "lead devops engineer hyderabad",
+        "recall": 0.14285714285714285,
+        "ndcg": 0.0591226240967785
+      }
+    ]
+  },
+  {
+    "mode": "hybrid (k=60)",
+    "recall@10": 0.24620957197392027,
+    "ndcg@10": 0.44847168777235874,
+    "oracle_recall@10": 0.729872647749905,
+    "queries": 28,
+    "per_query": [
+      {
+        "query": "airflow and spark data pipelines job in pune",
+        "recall": 0.2727272727272727,
+        "ndcg": 0.4157165588648936
+      },
+      {
+        "query": "ETL developer jobs in Bengaluru",
+        "recall": 0.3,
+        "ndcg": 0.9363792118010483
+      },
+      {
+        "query": "senior machine learning engineer pytorch bangalore",
+        "recall": 0.02702702702702703,
+        "ndcg": 0.11004588314904008
+      },
+      {
+        "query": "applied ML role in hyderabad deploying models to production",
+        "recall": 0.10714285714285714,
+        "ndcg": 0.3979161089834908
+      },
+      {
+        "query": "remote generative AI engineer working on LLM applications",
+        "recall": 0.2,
+        "ndcg": 0.4407905902246705
+      },
+      {
+        "query": "data scientist with A/B testing experience in mumbai",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "SQL and Tableau analyst job in chennai",
+        "recall": 0.13333333333333333,
+        "ndcg": 0.5061450999633262
+      },
+      {
+        "query": "dbt and snowflake analytics engineering role bangalore",
+        "recall": 0.0851063829787234,
+        "ndcg": 0.5009732673492617
+      },
+      {
+        "query": "python django backend developer pune",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "java spring boot microservices hyderabad",
+        "recall": 0.8571428571428571,
+        "ndcg": 0.9083745556952364
+      },
+      {
+        "query": "golang backend engineer bangalore",
+        "recall": 0.5333333333333333,
+        "ndcg": 0.866947989864271
+      },
+      {
+        "query": "react UI developer hyderabad",
+        "recall": 0.2857142857142857,
+        "ndcg": 0.7360600967825949
+      },
+      {
+        "query": "full stack node and react developer noida",
+        "recall": 0.2222222222222222,
+        "ndcg": 0.5250410798143473
+      },
+      {
+        "query": "kubernetes terraform devops engineer gurugram",
+        "recall": 0.3076923076923077,
+        "ndcg": 0.5341645415061745
+      },
+      {
+        "query": "cloud architect for AWS and Azure migrations, remote",
+        "recall": 0.2222222222222222,
+        "ndcg": 0.51071640124967
+      },
+      {
+        "query": "application security engineer bangalore",
+        "recall": 0.7,
+        "ndcg": 0.800693766409882
+      },
+      {
+        "query": "selenium test automation engineer chennai",
+        "recall": 0.2,
+        "ndcg": 0.33916020527361607
+      },
+      {
+        "query": "android kotlin developer pune",
+        "recall": 0.35294117647058826,
+        "ndcg": 0.7151857987862356
+      },
+      {
+        "query": "iOS swift developer bengaluru",
+        "recall": 0.25,
+        "ndcg": 0.7058075148678526
+      },
+      {
+        "query": "technical product manager mumbai",
+        "recall": 0.2,
+        "ndcg": 0.33916020527361607
+      },
+      {
+        "query": "product designer figma bangalore",
+        "recall": 0.23076923076923078,
+        "ndcg": 0.34369669139214537
+      },
+      {
+        "query": "postgresql database administrator hyderabad",
+        "recall": 0.5,
+        "ndcg": 0.6489315753318465
+      },
+      {
+        "query": "search relevance engineer elasticsearch bangalore",
+        "recall": 0.36363636363636365,
+        "ndcg": 0.835780413693672
+      },
+      {
+        "query": "engineering manager leading backend teams in pune",
+        "recall": 0.4,
+        "ndcg": 0.3835663673713356
+      },
+      {
+        "query": "senior data engineer new york",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "machine learning engineer san francisco",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "junior frontend developer remote",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "lead devops engineer hyderabad",
+        "recall": 0.14285714285714285,
+        "ndcg": 0.05595333397781757
+      }
+    ]
+  },
+  {
+    "mode": "hybrid (k=200)",
+    "recall@10": 0.2386174734869532,
+    "ndcg@10": 0.4391357673023328,
+    "oracle_recall@10": 0.729872647749905,
+    "queries": 28,
+    "per_query": [
+      {
+        "query": "airflow and spark data pipelines job in pune",
+        "recall": 0.2727272727272727,
+        "ndcg": 0.42350966473869656
+      },
+      {
+        "query": "ETL developer jobs in Bengaluru",
+        "recall": 0.3,
+        "ndcg": 0.9363792118010483
+      },
+      {
+        "query": "senior machine learning engineer pytorch bangalore",
+        "recall": 0.02702702702702703,
+        "ndcg": 0.11004588314904008
+      },
+      {
+        "query": "applied ML role in hyderabad deploying models to production",
+        "recall": 0.10714285714285714,
+        "ndcg": 0.3979161089834908
+      },
+      {
+        "query": "remote generative AI engineer working on LLM applications",
+        "recall": 0.2,
+        "ndcg": 0.4407905902246705
+      },
+      {
+        "query": "data scientist with A/B testing experience in mumbai",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "SQL and Tableau analyst job in chennai",
+        "recall": 0.13333333333333333,
+        "ndcg": 0.5061450999633262
+      },
+      {
+        "query": "dbt and snowflake analytics engineering role bangalore",
+        "recall": 0.06382978723404255,
+        "ndcg": 0.43735247915031
+      },
+      {
+        "query": "python django backend developer pune",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "java spring boot microservices hyderabad",
+        "recall": 0.8571428571428571,
+        "ndcg": 0.9083745556952364
+      },
+      {
+        "query": "golang backend engineer bangalore",
+        "recall": 0.5333333333333333,
+        "ndcg": 0.866947989864271
+      },
+      {
+        "query": "react UI developer hyderabad",
+        "recall": 0.2857142857142857,
+        "ndcg": 0.7360600967825949
+      },
+      {
+        "query": "full stack node and react developer noida",
+        "recall": 0.1111111111111111,
+        "ndcg": 0.3991296834144735
+      },
+      {
+        "query": "kubernetes terraform devops engineer gurugram",
+        "recall": 0.23076923076923078,
+        "ndcg": 0.4571312823259076
+      },
+      {
+        "query": "cloud architect for AWS and Azure migrations, remote",
+        "recall": 0.2777777777777778,
+        "ndcg": 0.5743371894486218
+      },
+      {
+        "query": "application security engineer bangalore",
+        "recall": 0.7,
+        "ndcg": 0.800693766409882
+      },
+      {
+        "query": "selenium test automation engineer chennai",
+        "recall": 0.2,
+        "ndcg": 0.33916020527361607
+      },
+      {
+        "query": "android kotlin developer pune",
+        "recall": 0.29411764705882354,
+        "ndcg": 0.6489315753318465
+      },
+      {
+        "query": "iOS swift developer bengaluru",
+        "recall": 0.25,
+        "ndcg": 0.7058075148678526
+      },
+      {
+        "query": "technical product manager mumbai",
+        "recall": 0.2,
+        "ndcg": 0.33916020527361607
+      },
+      {
+        "query": "product designer figma bangalore",
+        "recall": 0.23076923076923078,
+        "ndcg": 0.34369669139214537
+      },
+      {
+        "query": "postgresql database administrator hyderabad",
+        "recall": 0.5,
+        "ndcg": 0.6489315753318465
+      },
+      {
+        "query": "search relevance engineer elasticsearch bangalore",
+        "recall": 0.36363636363636365,
+        "ndcg": 0.835780413693672
+      },
+      {
+        "query": "engineering manager leading backend teams in pune",
+        "recall": 0.4,
+        "ndcg": 0.3835663673713356
+      },
+      {
+        "query": "senior data engineer new york",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "machine learning engineer san francisco",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "junior frontend developer remote",
+        "recall": 0.0,
+        "ndcg": 0.0
+      },
+      {
+        "query": "lead devops engineer hyderabad",
+        "recall": 0.14285714285714285,
+        "ndcg": 0.05595333397781757
+      }
+    ]
+  }
+]

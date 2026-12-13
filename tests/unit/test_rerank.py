@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -14,13 +14,13 @@ from jobsearch.search.rerank import (
     skill_overlap,
 )
 
-NOW = datetime(2026, 12, 1, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 1, tzinfo=UTC)
 
 
 def facts(**overrides) -> JobFacts:
-    fields = dict(skills=("airflow", "python", "spark", "sql"), location="Pune", location_norm="pune",
-                  work_mode="hybrid", posted_at=NOW - timedelta(days=14),
-                  experience_min=3, experience_max=6)
+    fields = {"skills": ("airflow", "python", "spark", "sql"), "location": "Pune", "location_norm": "pune",
+                  "work_mode": "hybrid", "posted_at": NOW - timedelta(days=14),
+                  "experience_min": 3, "experience_max": 6}
     fields.update(overrides)
     return JobFacts(**fields)
 
@@ -86,3 +86,10 @@ def test_explanation_names_every_signal_that_applied():
                      "location match (Pune)", "posted 14 days ago (recency 0.50)",
                      "experience fit 1.00 (4y vs 3-6y)", "score 0.700"]:
         assert fragment in text
+
+
+@pytest.mark.parametrize("days, words", [(0, "posted today"), (1, "posted yesterday"), (2, "posted 2 days ago")])
+def test_explanation_words_the_age_naturally(days, words):
+    job = facts(posted_at=NOW - timedelta(days=days))
+    signals = compute_signals(0.8, UserProfile(), job, NOW, 14)
+    assert words in explain(signals, UserProfile(), job, "keyword #1", 0.7)

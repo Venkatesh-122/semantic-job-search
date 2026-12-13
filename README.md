@@ -1,5 +1,8 @@
 # Semantic Job Search
 
+**Live demo:** [semantic-job-search-production.up.railway.app](https://semantic-job-search-production.up.railway.app/) ([API docs](https://semantic-job-search-production.up.railway.app/docs)).
+Every job in it is made up.
+
 Search service for a conversational job-search agent. It combines keyword search
 (Postgres full-text, `ts_rank`) and semantic search (bge-small embeddings in pgvector HNSW),
 fuses them with Reciprocal Rank Fusion, and re-ranks for the user's profile, with an
@@ -9,10 +12,8 @@ only new or changed jobs are embedded, and jobs missing from a feed snapshot exp
 **Stack:** Python 3.11 · FastAPI · SQLAlchemy 2 · PostgreSQL 16 + pgvector 0.8.7 (HNSW) ·
 sentence-transformers `BAAI/bge-small-en-v1.5` (384 dims) · Alembic · pytest · Docker Compose.
 
-The service also serves a small search page at `/`. To put it online, follow [docs/DEPLOY.md](docs/DEPLOY.md)
-(Cloud Run and Neon).
-
-Design notes and likely interview questions for each build step: [docs/INTERVIEW_NOTES.md](docs/INTERVIEW_NOTES.md).
+The service also serves a small search page at `/`. The live demo runs on Railway and Neon;
+[docs/DEPLOY.md](docs/DEPLOY.md) shows how to put up your own.
 
 ---
 
@@ -71,7 +72,7 @@ flowchart LR
 ```powershell
 docker compose up -d db
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pip install -c requirements.lock -e ".[dev]"   # the tested versions
 Copy-Item .env.example .env
 .\.venv\Scripts\alembic.exe upgrade head
 
@@ -90,6 +91,7 @@ hashing embedder, which is handy for trying the pipeline without the model.
 
 ```powershell
 docker compose up -d --build          # db -> migrate (one-shot) -> api on :8000
+docker compose run --rm generate      # synthetic feed into ./data
 docker compose run --rm api python scripts/ingest.py data/jobs_v1.csv
 docker compose run --rm api python scripts/sync.py data/jobs_v2.csv
 curl.exe "http://localhost:8000/search?q=data+engineer+airflow&location=Pune"
@@ -107,7 +109,7 @@ so several API replicas never race to run the same DDL.
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-There are 143 tests (29 s on the machine below). Unit tests need nothing. Integration tests use the
+There are 150 tests (about a minute on the machine below). Unit tests need nothing. Integration tests use the
 `jobsearch_test` database that Compose creates, and skip themselves with a hint if Postgres
 is down. One test loads the real bge model and is skipped if the model isn't cached.
 
@@ -353,13 +355,14 @@ Compose network**, which is the deployment topology:
 docker compose run --rm --no-deps api python scripts/bench_latency.py --queries data/eval/queries_synthetic.jsonl --out /tmp/bench.json
 ```
 
-(The container runs as a non-root user, so results go to `/tmp`. The tables are also printed.)
+(The container runs as a non-root user, so results go to `/tmp`. The tables are also printed.
+The saved output of these runs is in [benchmarks/results/](benchmarks/results/).)
 
 The same scripts run from the Windows host give much worse numbers for reasons unrelated
 to the design. The host-side Python ran the model about 6× slower (4–5 vs 30 chunks/s; a
 plain numpy matmul there managed only 55–71 GFLOPS, so the process was being throttled),
 and every query crossed Docker Desktop's port forwarding (a bare `SELECT 1` took 1.7–3.8 ms,
-with recurring ~45 ms stalls). Host-side logs are kept in `benchmarks/results/` for comparison.
+with recurring ~45 ms stalls).
 
 Data: 1,500 synthetic jobs (seeded generator, 24 job families, 14 cities). The synthetic
 descriptions are short (about 180 tokens), so **every job is one chunk**. Real postings
@@ -514,18 +517,17 @@ alias expansion. Keyword nDCG@10 went from 0.152 to 0.483, and hybrid (k=60) fro
 - Hybrid lands between the two because RRF gives the weaker retriever an equal vote. A
   smaller k (10) does best because it rewards agreement at the top of both lists.
 - 28 synthetic queries with generated labels is a smoke test, not a benchmark. The script
-  takes the labelled set you provide (`--queries`), and that is the number that should drive
+  takes any labelled set (`--queries`), and a set of real queries is what should drive
   decisions such as RRF k or fusion weights.
 
-Raw outputs: `benchmarks/results/` (`eval.json` has per-query numbers, `bench.json`,
-`scale_*.json`, and the logs).
+Per-query numbers: [benchmarks/results/eval.json](benchmarks/results/eval.json).
 
 ---
 
 ## Limitations and next steps
 
-- **Eval data.** The numbers above come from synthetic data. The next step is your labelled
-  query set, then click logs.
+- **Eval data.** The numbers above come from synthetic data. The next step is a set of real
+  queries labelled by people, then click logs.
 - **Query embedding latency** (14 ms p50 here, the largest single cost). Add an LRU cache,
   use ONNX/int8 or a GPU embedding service, and embed concurrently with the keyword SQL.
 - **Keyword search at scale.** OR queries over common terms match many rows, and `ts_rank`
@@ -564,7 +566,6 @@ Raw outputs: `benchmarks/results/` (`eval.json` has per-query numbers, `bench.js
 │   └── api/                  main (FastAPI), schemas, static/ (search page)
 ├── scripts/                  generate_jobs, ingest, sync, eval_retrieval, bench_latency
 ├── tests/unit, tests/integration
-├── benchmarks/results/       measured outputs (git-ignored)
-├── docs/DEPLOY.md            hosting on Cloud Run and Neon
-└── docs/INTERVIEW_NOTES.md   design rationale + interview Q&A per step
+├── benchmarks/results/       saved benchmark and eval output behind the tables above
+└── docs/DEPLOY.md            hosting on Railway and Neon
 ```

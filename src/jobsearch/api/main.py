@@ -39,6 +39,10 @@ class PageFiles(StaticFiles):
         return response
 
 
+# A re-ranker weight: infinity would make every score infinite, which JSON can't carry.
+Weight = Annotated[float | None, Query(ge=0, allow_inf_nan=False)]
+
+
 def _split(values: list[str] | None) -> list[str]:
     """Accept both ?skills=python&skills=sql and ?skills=python,sql."""
     return [part.strip() for value in values or [] for part in value.split(",") if part.strip()]
@@ -132,12 +136,15 @@ def create_app(
         preferred_locations: Annotated[list[str] | None, Query()] = None,
         years_experience: Annotated[float | None, Query(ge=0, le=60)] = None,
         personalize: bool = True,
-        w_relevance: Annotated[float | None, Query(ge=0)] = None,
-        w_skills: Annotated[float | None, Query(ge=0)] = None,
-        w_location: Annotated[float | None, Query(ge=0)] = None,
-        w_recency: Annotated[float | None, Query(ge=0)] = None,
-        w_experience: Annotated[float | None, Query(ge=0)] = None,
+        w_relevance: Weight = None,
+        w_skills: Weight = None,
+        w_location: Weight = None,
+        w_recency: Weight = None,
+        w_experience: Weight = None,
     ) -> SearchResponse:
+        q = q.replace("\x00", " ").strip()  # Postgres text can't hold NUL
+        if not q:
+            raise HTTPException(status_code=422, detail="q must not be blank")
         try:
             filters = SearchFilters(
                 location=location, work_mode=work_mode, experience_min=experience_min,

@@ -1,6 +1,6 @@
 """The HTTP layer: parameters, validation, response shape, health."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
@@ -21,7 +21,7 @@ def embedder():
 
 @pytest.fixture
 def client(db, migrated_engine, make_clean_job, embedder):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     jobs = [
         make_clean_job(external_id="de-pune", title="Data Engineer", location="Pune",
                        description="Airflow pipelines.", skills=("airflow", "python"), posted_at=now - timedelta(days=1)),
@@ -85,12 +85,21 @@ def test_filters_are_applied(client):
     "params",
     [
         {"q": ""},
+        {"q": "   "},
+        {"q": "\x00"},
         {"q": "python", "mode": "fuzzy"},
         {"q": "python", "limit": 0},
         {"q": "python", "experience_min": 5, "experience_max": 2},
         {"q": "python", "currency": "RUPEES"},
         {"q": "python", "w_skills": -1},
+        {"q": "python", "w_skills": "inf"},
     ],
 )
 def test_invalid_parameters_are_rejected_with_422(client, params):
     assert client.get("/search", params=params).status_code == 422
+
+
+def test_a_nul_character_in_the_query_is_ignored(client):
+    response = client.get("/search", params={"q": "airflow\x00 pipelines"})
+    assert response.status_code == 200
+    assert response.json()["results"][0]["external_id"] == "de-pune"
